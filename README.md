@@ -2,6 +2,8 @@
 
 Monochrome sticky notes for [Rainmeter](https://www.rainmeter.net/).
 
+![A drrewnote sticky note with a title, five lines and the pin on](docs/screenshot.png)
+
 The Windows Sticky Notes app opens every note as its own window, so notes crowd the taskbar and Alt+Tab. These notes are Rainmeter skins: they sit on the desktop and never show up in either.
 
 ## Features
