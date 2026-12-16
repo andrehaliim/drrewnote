@@ -31,6 +31,8 @@ UpdateDivider=-1
 ; The box is positioned by the script right before it opens.
 ; Command1 only exists to open the box; the script reads the typed text
 ; from this measure's string value, so quotes in the text cannot break a bang.
+; FocusDismiss=1 would throw the text away on a click outside the box, so it is
+; off and the Watcher below saves the box instead.
 [Input]
 Measure=Plugin
 Plugin=InputText
@@ -42,11 +44,21 @@ FontFace=#FontFace#
 FontSize=#FontSize#
 FontColor=#ColorText#
 SolidColor=#ColorBody#
-FocusDismiss=1
+FocusDismiss=0
 Command1=[!SetVariable NoteInput """$UserInput$"""]
 Command2=[!CommandMeasure Script "Commit()"]
 Command3=[!Delay 120][!CommandMeasure Script "Chain()"]
 OnDismissAction=[!CommandMeasure Script "Cancel()"]
+UpdateDivider=-1
+
+; Saves the box on a click outside it. Started by the script when a box opens.
+[Watcher]
+Measure=Plugin
+Plugin=RunCommand
+Program=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe
+Parameter=-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "#@#Scripts\SaveOnClick.ps1" -SkinFile "#CURRENTPATH##CURRENTFILE#" -Config "#CURRENTCONFIG#" -Rainmeter "#PROGRAMPATH#Rainmeter.exe"
+State=Hide
+FinishAction=[!CommandMeasure Script "WatcherDone()"]
 UpdateDivider=-1
 
 ; ---------------------------------------------------------------- styles

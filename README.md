@@ -20,7 +20,7 @@ The Windows Sticky Notes app opens every note as its own window, so notes crowd 
 - Windows 10 or 11
 - Rainmeter 4.5 or later
 
-Nothing else to install. The skin uses Rainmeter's built-in InputText plugin and Lua.
+Nothing else to install. The skin uses Rainmeter's built-in InputText and RunCommand plugins, Lua, and the PowerShell that comes with Windows.
 
 ## Install
 
@@ -55,7 +55,9 @@ Install the newer `.rmskin` over the old one. Your notes stay where they are: th
 | Delete a note | Click × in the header. |
 | Move a note | Drag it anywhere. |
 
-Clicking outside the box, or pressing Esc, cancels an edit.
+Clicking outside the box saves, the same as Enter, and so does switching to another window. Press Esc to cancel an edit. A click on the same note while the box is open only saves; click again to use the button or line under it.
+
+If PowerShell is blocked on your computer, clicking outside does nothing and the box stays open until you press Enter or Esc.
 
 Deleting the only note left empties it instead of closing it, so there is always a + to click.
 
@@ -91,6 +93,7 @@ If you change the font and the text jumps a little when you click a line to edit
 
 - Every `Notes\NoteNN\Note.ini` is the same three lines; the skin itself is `@Resources\Note.inc`. Rainmeter shows one skin per folder at a time, so each note needs a folder of its own.
 - The behaviour is in `@Resources\Scripts\Notes.lua`. **Keep that file encoded as UTF-16 LE with a BOM.** Rainmeter only passes Unicode text to a script saved that way; in any other encoding, non-English note text gets corrupted.
+- `@Resources\Scripts\SaveOnClick.ps1` is what saves on a click outside the box. InputText can only discard the text there, so the script runs while a box is open, watches for the click and presses Enter in the box. It exits about 10 seconds after the last box closes.
 - `@Resources\Rows.inc` holds the 20 rows. If you change `MaxRows`, add or remove rows there to match. If you change `MaxNotes`, add or remove `Notes\NoteNN` folders to match.
 
 ### Building the installer
