@@ -24,12 +24,23 @@ Nothing else to install. The skin uses Rainmeter's built-in InputText plugin and
 
 ## Install
 
+1. Download the latest `drrewnote_x.y.rmskin` from the [Releases](https://github.com/andrehaliim/drrewnote/releases) page.
+2. Double-click it and choose Install.
+
+The first note appears near the top-left corner of the screen.
+
+To install by hand instead:
+
 1. Download this repository (Code, then Download ZIP) or clone it.
 2. Put the folder in your Rainmeter skins folder, usually `Documents\Rainmeter\Skins`. The folder name does not matter; `drrewnote` is a good one.
 3. Right-click the Rainmeter tray icon and choose Refresh all.
 4. Open Manage, find the folder under Skins, and load `Notes\Note01\Note.ini`.
 
-The first note appears near the top-left corner of the screen.
+## Upgrade
+
+Install the newer `.rmskin` over the old one. Your notes stay where they are: the package replaces the skin's own files and touches nothing in `@Resources\Data`.
+
+`@Resources\Variables.inc` is one of the skin's own files, so an upgrade resets it. If you changed sizes, fonts or colors there, keep a copy and put your values back afterwards.
 
 ## Use
 
@@ -81,3 +92,15 @@ If you change the font and the text jumps a little when you click a line to edit
 - Every `Notes\NoteNN\Note.ini` is the same three lines; the skin itself is `@Resources\Note.inc`. Rainmeter shows one skin per folder at a time, so each note needs a folder of its own.
 - The behaviour is in `@Resources\Scripts\Notes.lua`. **Keep that file encoded as UTF-16 LE with a BOM.** Rainmeter only passes Unicode text to a script saved that way; in any other encoding, non-English note text gets corrupted.
 - `@Resources\Rows.inc` holds the 20 rows. If you change `MaxRows`, add or remove rows there to match. If you change `MaxNotes`, add or remove `Notes\NoteNN` folders to match.
+
+### Building the installer
+
+```powershell
+powershell -File tools\build-rmskin.ps1
+```
+
+This writes `dist\drrewnote_<version>.rmskin`, with the version taken from `[Metadata]` in `@Resources\Note.inc`. It needs git on the PATH.
+
+Use the script and not Rainmeter's own Skin Packager. The packager takes every file in the skin folder that is not hidden, so it would ship your notes from `@Resources\Data`. The script packages only the files git tracks under `@Resources` and `Notes`.
+
+The package is built with `MergeSkins=1`, which is what keeps a user's notes through an upgrade. It also means an upgrade never removes a file, so one deleted from the skin in a later version stays on disk for people who installed an earlier one.

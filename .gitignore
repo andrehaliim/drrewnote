@@ -4,3 +4,6 @@
 !/@Resources/Data/Deleted/
 /@Resources/Data/Deleted/*
 !/@Resources/Data/Deleted/.gitkeep
+
+# Built .rmskin packages. They are published as release assets, not committed.
+/dist/
