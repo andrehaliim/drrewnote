@@ -30,6 +30,6 @@ ColorText=230,230,230
 ColorHint=138,138,138
 
 ; Limits. MaxRows must match the rows in Rows.inc,
-; MaxNotes must match the NoteNN folders.
+; MaxNotes must match the Notes\NoteNN folders.
 MaxRows=20
 MaxNotes=20

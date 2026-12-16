@@ -1,5 +1,5 @@
 ; drrewnote - shared template for every note.
-; Each NoteNN\Note.ini only includes this file. Look and size live in Variables.inc,
+; Each Notes\NoteNN\Note.ini only includes this file. Look and size live in Variables.inc,
 ; behaviour lives in Scripts\Notes.lua.
 
 [Rainmeter]
