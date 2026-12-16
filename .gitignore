@@ -1,0 +1,6 @@
+# Notes are personal: keep the Data folders, ignore everything in them.
+/@Resources/Data/*
+!/@Resources/Data/.gitkeep
+!/@Resources/Data/Deleted/
+/@Resources/Data/Deleted/*
+!/@Resources/Data/Deleted/.gitkeep

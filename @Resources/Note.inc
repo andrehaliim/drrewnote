@@ -1,0 +1,174 @@
+; drrewnote - shared template for every note.
+; Each NoteNN\Note.ini only includes this file. Look and size live in Variables.inc,
+; behaviour lives in Scripts\Notes.lua.
+
+[Rainmeter]
+Update=-1
+AccurateText=1
+DynamicWindowSize=1
+DefaultAlwaysOnTop=-2
+DefaultWindowX=80
+DefaultWindowY=80
+OnRefreshAction=[!CommandMeasure Script "Render()"]
+
+[Metadata]
+Name=drrewnote
+Information=Monochrome sticky notes. Text is written line by line and saved in @Resources\Data.
+Version=1.0
+
+[Variables]
+@Include=#@#Variables.inc
+; Body height in pixels. Set by the script after every change.
+BodyH=40
+
+; ---------------------------------------------------------------- measures
+
+[Script]
+Measure=Script
+ScriptFile=#@#Scripts\Notes.lua
+UpdateDivider=-1
+
+; The box is positioned by the script right before it opens.
+; Command1 only exists to open the box; the script reads the typed text
+; from this measure's string value, so quotes in the text cannot break a bang.
+[Input]
+Measure=Plugin
+Plugin=InputText
+X=#PadX#
+Y=#HeaderH#
+W=(#NoteW#-#PadX#-#DelW#)
+H=20
+FontFace=#FontFace#
+FontSize=#FontSize#
+FontColor=#ColorText#
+SolidColor=#ColorBody#
+FocusDismiss=1
+Command1=[!SetVariable NoteInput """$UserInput$"""]
+Command2=[!CommandMeasure Script "Commit()"]
+Command3=[!Delay 120][!CommandMeasure Script "Chain()"]
+OnDismissAction=[!CommandMeasure Script "Cancel()"]
+UpdateDivider=-1
+
+; ---------------------------------------------------------------- styles
+
+[ButtonStyle]
+Y=(#HeaderH#/2)
+W=#HeaderH#
+H=#HeaderH#
+StringAlign=CenterCenter
+FontFace=#IconFont#
+FontSize=9
+FontColor=#ColorText#
+SolidColor=0,0,0,1
+AntiAlias=1
+
+[RowStyle]
+X=0
+Y=#HeaderH#
+W=(#NoteW#-#PadX#-#DelW#)
+Padding=#PadX#,#RowPadY#,0,#RowPadY#
+ClipString=2
+FontFace=#FontFace#
+FontSize=#FontSize#
+FontColor=#ColorText#
+SolidColor=0,0,0,0
+AntiAlias=1
+Hidden=1
+
+[DelStyle]
+X=(#NoteW#-#DelW#/2)
+Y=#HeaderH#
+W=#DelW#
+H=20
+StringAlign=CenterCenter
+FontFace=#IconFont#
+FontSize=7
+FontColor=0,0,0,0
+SolidColor=0,0,0,0
+AntiAlias=1
+Hidden=1
+Text=[\xE8BB]
+ToolTipText=Delete line
+
+; ---------------------------------------------------------------- header
+
+[Header]
+Meter=Shape
+Shape=Rectangle 0,0,#NoteW#,#HeaderH# | Fill Color #ColorHeader# | StrokeWidth 0
+
+[ButtonAdd]
+Meter=String
+MeterStyle=ButtonStyle
+X=(#HeaderH#/2)
+Text=[\xE710]
+ToolTipText=New note
+LeftMouseUpAction=[!CommandMeasure Script "NewNote()"]
+MouseOverAction=[!SetOption ButtonAdd SolidColor "#ColorButtonHover#"][!UpdateMeter ButtonAdd][!Redraw]
+MouseLeaveAction=[!SetOption ButtonAdd SolidColor "0,0,0,1"][!UpdateMeter ButtonAdd][!Redraw]
+
+; The note's title. The script sets its text and color: the title, a dim
+; placeholder when there is none, or a short status message.
+[Title]
+Meter=String
+X=(#HeaderH#+4)
+Y=(#HeaderH#/2)
+W=(#NoteW#-#HeaderH#*3-8)
+H=#HeaderH#
+StringAlign=LeftCenter
+ClipString=1
+FontFace=#FontFace#
+FontSize=#FontSize#
+FontColor=#ColorHint#
+AntiAlias=1
+Text=Title
+LeftMouseUpAction=[!CommandMeasure Script "StartTitle()"]
+
+; Always on top, on or off. The script sets the glyph, color and tooltip:
+; an outlined dim pin when off, a filled bright pin when on.
+[ButtonPin]
+Meter=String
+MeterStyle=ButtonStyle
+X=(#NoteW#-#HeaderH#*1.5)
+FontColor=#ColorHint#
+Text=[\xE718]
+ToolTipText=Keep on top
+LeftMouseUpAction=[!CommandMeasure Script "TogglePin()"]
+MouseOverAction=[!SetOption ButtonPin SolidColor "#ColorButtonHover#"][!UpdateMeter ButtonPin][!Redraw]
+MouseLeaveAction=[!SetOption ButtonPin SolidColor "0,0,0,1"][!UpdateMeter ButtonPin][!Redraw]
+
+; Deletes the note. Its text is moved to Data\Deleted by the script.
+[ButtonClose]
+Meter=String
+MeterStyle=ButtonStyle
+X=(#NoteW#-#HeaderH#/2)
+Text=[\xE8BB]
+ToolTipText=Delete note
+LeftMouseUpAction=[!CommandMeasure Script "DeleteNote()"]
+MouseOverAction=[!SetOption ButtonClose SolidColor "#ColorButtonHover#"][!UpdateMeter ButtonClose][!Redraw]
+MouseLeaveAction=[!SetOption ButtonClose SolidColor "0,0,0,1"][!UpdateMeter ButtonClose][!Redraw]
+
+; ---------------------------------------------------------------- body
+
+[Body]
+Meter=Shape
+Shape=Rectangle 0,#HeaderH#,#NoteW#,#BodyH# | Fill Color #ColorBody# | StrokeWidth 0
+DynamicVariables=1
+
+@Include=#@#Rows.inc
+
+[AddRow]
+Meter=String
+Group=Rows
+X=0
+Y=(#HeaderH#+#BodyPadY#)
+W=(#NoteW#-#PadX#*2)
+Padding=#PadX#,#RowPadY#,#PadX#,#RowPadY#
+FontFace=#FontFace#
+FontSize=#FontSize#
+FontColor=#ColorHint#
+SolidColor=0,0,0,0
+AntiAlias=1
+Text=Add a line
+LeftMouseUpAction=[!CommandMeasure Script "StartEdit(0)"]
+MouseOverAction=[!CommandMeasure Script "Hover(0,1,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(0,1,0)"]

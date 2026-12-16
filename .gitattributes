@@ -1,0 +1,3 @@
+# Store every file byte for byte. Notes.lua must stay UTF-16 LE, and Rainmeter
+# reads the rest as they are, so git must not convert line endings or encodings.
+* -text

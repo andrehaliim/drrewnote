@@ -1,0 +1,81 @@
+# drrewnote
+
+Monochrome sticky notes for [Rainmeter](https://www.rainmeter.net/).
+
+The Windows Sticky Notes app opens every note as its own window, so notes crowd the taskbar and Alt+Tab. These notes are Rainmeter skins: they sit on the desktop and never show up in either.
+
+## Features
+
+- Any number of notes up to 20, each one draggable, with its position remembered.
+- Text is written line by line. Click a line to edit it, hover it to delete it.
+- A title per note, edited in place in the header.
+- A pin on each note to keep it above other windows.
+- Notes are saved as plain text files, one per note.
+- Deleted notes are moved to a folder instead of being destroyed.
+
+## Requirements
+
+- Windows 10 or 11
+- Rainmeter 4.5 or later
+
+Nothing else to install. The skin uses Rainmeter's built-in InputText plugin and Lua.
+
+## Install
+
+1. Download this repository (Code, then Download ZIP) or clone it.
+2. Put the folder in your Rainmeter skins folder, usually `Documents\Rainmeter\Skins`. The folder name does not matter; `drrewnote` is a good one.
+3. Right-click the Rainmeter tray icon and choose Refresh all.
+4. Open Manage, find the folder under Skins, and load `Note01\Note.ini`.
+
+The first note appears near the top-left corner of the screen.
+
+## Use
+
+| Action | How |
+| --- | --- |
+| Add a line | Click "Add a line", type, press Enter. The box reopens for the next line. Press Esc when done. |
+| Edit a line | Click it, change the text, press Enter. |
+| Delete a line | Hover the line and click the × on its right. |
+| Set the title | Click "Title" in the header, type, press Enter. Clear it to remove the title. |
+| New note | Click + in the header. |
+| Keep on top | Click the pin. A filled pin means the note stays above other windows. |
+| Delete a note | Click × in the header. |
+| Move a note | Drag it anywhere. |
+
+Clicking outside the box, or pressing Esc, cancels an edit.
+
+Deleting the only note left empties it instead of closing it, so there is always a + to click.
+
+## Where notes are stored
+
+Everything lives in `@Resources\Data`:
+
+- `NoteNN.txt` is the note. The first line is `Title: <title>`, then one line per line of the note.
+- `NoteNN.pin` is an empty file that exists while the note is pinned.
+- `Deleted\` holds the text of deleted notes, named with the date and time they were deleted. Nothing in the skin restores them; copy the text back by hand if you need it.
+
+These files are ignored by git, so your notes are never committed.
+
+## Customize
+
+Edit `@Resources\Variables.inc`, then refresh the notes:
+
+- `NoteW`, `PadX`, `RowPadY` and friends set the size.
+- `FontFace` and `FontSize` set the text.
+- The `Color...` values set the palette.
+
+If you change the font and the text jumps a little when you click a line to edit it, adjust `InputOffsetX`, `InputOffsetY` and `TitleOffsetY`.
+
+## Limits
+
+- 20 notes, and 20 lines per note.
+- No rich text and no images.
+- Lines cannot be reordered.
+- A word longer than the note is wide, such as a long URL, is cut off at the right edge.
+- Deleting a line or a note happens on one click, with no confirmation.
+
+## Working on the skin
+
+- Every `NoteNN\Note.ini` is the same three lines; the skin itself is `@Resources\Note.inc`.
+- The behaviour is in `@Resources\Scripts\Notes.lua`. **Keep that file encoded as UTF-16 LE with a BOM.** Rainmeter only passes Unicode text to a script saved that way; in any other encoding, non-English note text gets corrupted.
+- `@Resources\Rows.inc` holds the 20 rows. If you change `MaxRows`, add or remove rows there to match. If you change `MaxNotes`, add or remove `NoteNN` folders to match.
