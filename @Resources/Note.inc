@@ -16,11 +16,12 @@ MouseLeaveAction=[!CommandMeasure Script "Leave()"]
 
 [Metadata]
 Name=drrewnote
-Information=Monochrome sticky notes. Text is written line by line and saved in @Resources\Data.
+Information=Sticky notes with a theme per note. Text is written line by line and saved in @Resources\Data.
 Version=1.0
 
 [Variables]
 @Include=#@#Variables.inc
+@Include2=#@#Themes.inc
 ; Body height in pixels. Set by the script after every change.
 BodyH=40
 
@@ -62,6 +63,15 @@ Program=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe
 Parameter=-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "#@#Scripts\SaveOnClick.ps1" -SkinFile "#CURRENTPATH##CURRENTFILE#" -Config "#CURRENTCONFIG#" -Rainmeter "#PROGRAMPATH#Rainmeter.exe"
 State=Hide
 FinishAction=[!CommandMeasure Script "WatcherDone()"]
+UpdateDivider=-1
+
+; Whether animations are on in Windows (Settings, Ease of Access). Read by the script
+; before it slides the buttons of the header.
+[WindowsEffects]
+Measure=Registry
+RegHKey=HKEY_CURRENT_USER
+RegKey=Control Panel\Desktop
+RegValue=UserPreferencesMask
 UpdateDivider=-1
 
 ; ---------------------------------------------------------------- styles
@@ -122,11 +132,25 @@ Hidden=1
 Text=[\xE8BB]
 ToolTipText=Delete line
 
+[PickLabelStyle]
+Group=Picker
+FontFace=#FontFace#
+FontSize=8
+FontColor=#ColorText#
+AntiAlias=1
+Hidden=1
+
+[PickStyle]
+Group=Picker
+Shape=Rectangle 0,0,1,1 | StrokeWidth 0
+Hidden=1
+
 ; ---------------------------------------------------------------- header
 
 [Header]
 Meter=Shape
 Shape=Rectangle 0,0,#NoteW#,#HeaderH# | Fill Color #ColorHeader# | StrokeWidth 0
+DynamicVariables=1
 
 [ButtonAdd]
 Meter=String
@@ -135,16 +159,17 @@ X=(#HeaderH#/2)
 Text=[\xE710]
 ToolTipText=New note
 LeftMouseUpAction=[!CommandMeasure Script "NewNote()"]
-MouseOverAction=[!SetOption ButtonAdd SolidColor "#ColorButtonHover#"][!UpdateMeter ButtonAdd][!Redraw]
-MouseLeaveAction=[!SetOption ButtonAdd SolidColor "0,0,0,1"][!UpdateMeter ButtonAdd][!Redraw]
+MouseOverAction=[!CommandMeasure Script "HoverButton('ButtonAdd',1)"]
+MouseLeaveAction=[!CommandMeasure Script "HoverButton('ButtonAdd',0)"]
 
 ; The note's title. The script sets its text and color: the title, a dim
-; placeholder when there is none, or a short status message.
+; placeholder when there is none, or a short status message. It also makes it
+; narrower while the buttons behind "More" are out.
 [Title]
 Meter=String
 X=(#HeaderH#+4)
 Y=(#HeaderH#/2)
-W=(#NoteW#-#HeaderH#*3-8)
+W=(#NoteW#-#HeaderH#*2-8)
 H=#HeaderH#
 StringAlign=LeftCenter
 ClipString=1
@@ -155,29 +180,70 @@ AntiAlias=1
 Text=Title
 LeftMouseUpAction=[!CommandMeasure Script "StartTitle()"]
 
+; The buttons behind "More". They slide in from the right, and this cuts off the part
+; of them that is not in place yet. Positions are relative to it. The script moves them.
+[MenuArea]
+Meter=Shape
+X=(#NoteW#-#HeaderH#*4)
+Y=0
+Shape=Rectangle 0,0,(#HeaderH#*3),#HeaderH# | Fill Color 255,255,255 | StrokeWidth 0
+
 ; Always on top, on or off. The script sets the glyph, color and tooltip:
 ; an outlined dim pin when off, a filled bright pin when on.
 [ButtonPin]
 Meter=String
 MeterStyle=ButtonStyle
-X=(#NoteW#-#HeaderH#*1.5)
-FontColor=#ColorHint#
+Container=MenuArea
+Hidden=1
 Text=[\xE718]
 ToolTipText=Keep on top
 LeftMouseUpAction=[!CommandMeasure Script "TogglePin()"]
-MouseOverAction=[!SetOption ButtonPin SolidColor "#ColorButtonHover#"][!UpdateMeter ButtonPin][!Redraw]
-MouseLeaveAction=[!SetOption ButtonPin SolidColor "0,0,0,1"][!UpdateMeter ButtonPin][!Redraw]
+MouseOverAction=[!CommandMeasure Script "HoverButton('ButtonPin',1)"]
+MouseLeaveAction=[!CommandMeasure Script "HoverButton('ButtonPin',0)"]
+
+; Shows the theme picker in place of the lines, or puts the lines back.
+[ButtonTheme]
+Meter=String
+MeterStyle=ButtonStyle
+Container=MenuArea
+Hidden=1
+Text=[\xE790]
+ToolTipText=Change theme
+LeftMouseUpAction=[!CommandMeasure Script "TogglePicker()"]
+MouseOverAction=[!CommandMeasure Script "HoverButton('ButtonTheme',1)"]
+MouseLeaveAction=[!CommandMeasure Script "HoverButton('ButtonTheme',0)"]
 
 ; Deletes the note. Its text is moved to Data\Deleted by the script.
-[ButtonClose]
+[ButtonDelete]
+Meter=String
+MeterStyle=ButtonStyle
+Container=MenuArea
+Hidden=1
+Text=[\xE74D]
+ToolTipText=Delete note
+LeftMouseUpAction=[!CommandMeasure Script "DeleteNote()"]
+MouseOverAction=[!CommandMeasure Script "HoverButton('ButtonDelete',1)"]
+MouseLeaveAction=[!CommandMeasure Script "HoverButton('ButtonDelete',0)"]
+
+; Shows and hides the three buttons above. Its dots fade into the cross of MenuCross,
+; which is drawn over it and takes no clicks.
+[ButtonMenu]
 Meter=String
 MeterStyle=ButtonStyle
 X=(#NoteW#-#HeaderH#/2)
+Text=[\xE712]
+ToolTipText=More
+LeftMouseUpAction=[!CommandMeasure Script "ToggleMenu()"]
+MouseOverAction=[!CommandMeasure Script "HoverButton('ButtonMenu',1)"]
+MouseLeaveAction=[!CommandMeasure Script "HoverButton('ButtonMenu',0)"]
+
+[MenuCross]
+Meter=String
+MeterStyle=ButtonStyle
+X=(#NoteW#-#HeaderH#/2)
+FontColor=0,0,0,0
+SolidColor=0,0,0,0
 Text=[\xE8BB]
-ToolTipText=Delete note
-LeftMouseUpAction=[!CommandMeasure Script "DeleteNote()"]
-MouseOverAction=[!SetOption ButtonClose SolidColor "#ColorButtonHover#"][!UpdateMeter ButtonClose][!Redraw]
-MouseLeaveAction=[!SetOption ButtonClose SolidColor "0,0,0,1"][!UpdateMeter ButtonClose][!Redraw]
 
 ; ---------------------------------------------------------------- body
 
@@ -187,6 +253,7 @@ Shape=Rectangle 0,#HeaderH#,#NoteW#,#BodyH# | Fill Color #ColorBody# | StrokeWid
 DynamicVariables=1
 
 @Include=#@#Rows.inc
+@Include2=#@#Picker.inc
 
 [AddRow]
 Meter=String

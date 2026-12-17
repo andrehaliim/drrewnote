@@ -19,12 +19,16 @@ InputOffsetY=0
 ; Same idea for the title box in the header: pixels to move it down.
 TitleOffsetY=1
 
+; Milliseconds the buttons behind "More" take to slide in or out. 0 turns it off.
+MenuMs=180
+
 ; Text
 FontFace=Segoe UI
 FontSize=10
 IconFont=Segoe MDL2 Assets
 
-; Monochrome palette (R,G,B)
+; Monochrome palette (R,G,B). This is the default theme, Mono (Dark). The other themes
+; are in Themes.inc.
 ColorHeader=69,69,69
 ColorBody=43,43,43
 ColorHover=58,58,58
