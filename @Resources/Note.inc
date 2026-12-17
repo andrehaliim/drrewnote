@@ -176,6 +176,7 @@ ClipString=1
 FontFace=#FontFace#
 FontSize=#FontSize#
 FontColor=#ColorHint#
+StringStyle=Bold
 AntiAlias=1
 Text=Title
 LeftMouseUpAction=[!CommandMeasure Script "StartTitle()"]
