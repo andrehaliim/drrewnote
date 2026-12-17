@@ -9,6 +9,9 @@ PadX=12
 RowPadY=5
 BodyPadY=6
 DelW=26
+; Checkbox column on the left, and the space between it and the text.
+CheckW=30
+CheckGap=4
 ; The Windows edit box draws its text a few pixels in from its edge. The box is
 ; moved left and up by this much so text does not jump when a line is edited.
 InputOffsetX=3

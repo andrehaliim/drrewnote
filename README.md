@@ -10,6 +10,7 @@ The Windows Sticky Notes app opens every note as its own window, so notes crowd 
 
 - Any number of notes up to 20, each one draggable, with its position remembered.
 - Text is written line by line. Click a line to edit it, hover it to delete it, hold and drag it to reorder.
+- A checkbox on every line to cross it out when it is done, with the date next to it.
 - A title per note, edited in place in the header.
 - A pin on each note to keep it above other windows.
 - Notes are saved as plain text files, one per note.
@@ -48,6 +49,7 @@ Install the newer `.rmskin` over the old one. Your notes stay where they are: th
 | --- | --- |
 | Add a line | Click "Add a line", type, press Enter. The box reopens for the next line. Press Esc when done. |
 | Edit a line | Click it, change the text, press Enter. |
+| Cross out a line | Click the checkbox on its left. The date, as (dd/mm), is added after the text. Click again to undo. |
 | Delete a line | Hover the line and click the × on its right. |
 | Reorder lines | Hold the mouse button on a line until it lights up, then drag it up or down. Drag it out of the note to cancel. |
 | Set the title | Click "Title" in the header, type, press Enter. Clear it to remove the title. |
@@ -66,7 +68,7 @@ Deleting the only note left empties it instead of closing it, so there is always
 
 Everything lives in `@Resources\Data`:
 
-- `NoteNN.txt` is the note. The first line is `Title: <title>`, then one line per line of the note.
+- `NoteNN.txt` is the note. The first line is `Title: <title>`, then one line per line of the note. A crossed out line starts with the date it was crossed out, such as `[x 2026-12-31] `.
 - `NoteNN.pin` is an empty file that exists while the note is pinned.
 - `Deleted\` holds the text of deleted notes, named with the date and time they were deleted. Nothing in the skin restores them; copy the text back by hand if you need it.
 
@@ -76,7 +78,7 @@ These files are ignored by git, so your notes are never committed.
 
 Edit `@Resources\Variables.inc`, then refresh the notes:
 
-- `NoteW`, `PadX`, `RowPadY` and friends set the size.
+- `NoteW`, `PadX`, `CheckW`, `RowPadY` and friends set the size.
 - `FontFace` and `FontSize` set the text.
 - The `Color...` values set the palette.
 

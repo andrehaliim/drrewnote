@@ -39,9 +39,9 @@ UpdateDivider=-1
 [Input]
 Measure=Plugin
 Plugin=InputText
-X=#PadX#
+X=(#CheckW#+#CheckGap#)
 Y=#HeaderH#
-W=(#NoteW#-#PadX#-#DelW#)
+W=(#NoteW#-#CheckW#-#CheckGap#-#DelW#)
 H=20
 FontFace=#FontFace#
 FontSize=#FontSize#
@@ -78,10 +78,10 @@ SolidColor=0,0,0,1
 AntiAlias=1
 
 [RowStyle]
-X=0
+X=#CheckW#
 Y=#HeaderH#
-W=(#NoteW#-#PadX#-#DelW#)
-Padding=#PadX#,#RowPadY#,0,#RowPadY#
+W=(#NoteW#-#CheckW#-#CheckGap#-#DelW#)
+Padding=#CheckGap#,#RowPadY#,0,#RowPadY#
 ClipString=2
 FontFace=#FontFace#
 FontSize=#FontSize#
@@ -89,6 +89,23 @@ FontColor=#ColorText#
 SolidColor=0,0,0,0
 AntiAlias=1
 Hidden=1
+
+; Always visible. The script sets the glyph and tooltip: an empty box, or a
+; checked one when the line is crossed out.
+[CheckStyle]
+X=(#CheckW#/2)
+Y=#HeaderH#
+W=#CheckW#
+H=20
+StringAlign=CenterCenter
+FontFace=#IconFont#
+FontSize=10
+FontColor=#ColorHint#
+SolidColor=0,0,0,0
+AntiAlias=1
+Hidden=1
+Text=[\xE739]
+ToolTipText=Cross out
 
 [DelStyle]
 X=(#NoteW#-#DelW#/2)
@@ -176,8 +193,8 @@ Meter=String
 Group=Rows
 X=0
 Y=(#HeaderH#+#BodyPadY#)
-W=(#NoteW#-#PadX#*2)
-Padding=#PadX#,#RowPadY#,#PadX#,#RowPadY#
+W=(#NoteW#-#CheckW#-#CheckGap#-#PadX#)
+Padding=(#CheckW#+#CheckGap#),#RowPadY#,#PadX#,#RowPadY#
 FontFace=#FontFace#
 FontSize=#FontSize#
 FontColor=#ColorHint#

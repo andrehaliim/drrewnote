@@ -1,5 +1,12 @@
-; Generated: one text row and one delete button per line of a note.
+; Generated: one checkbox, one text row and one delete button per line of a note.
 ; The count must match MaxRows in Variables.inc.
+
+[Check1]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(1)"]
+MouseOverAction=[!CommandMeasure Script "Hover(1,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(1,3,0)"]
 
 [Row1]
 Meter=String
@@ -17,6 +24,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(1)"]
 MouseOverAction=[!CommandMeasure Script "Hover(1,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(1,2,0)"]
 
+[Check2]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(2)"]
+MouseOverAction=[!CommandMeasure Script "Hover(2,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(2,3,0)"]
+
 [Row2]
 Meter=String
 MeterStyle=RowStyle
@@ -32,6 +46,13 @@ MeterStyle=DelStyle
 LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(2)"]
 MouseOverAction=[!CommandMeasure Script "Hover(2,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(2,2,0)"]
+
+[Check3]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(3)"]
+MouseOverAction=[!CommandMeasure Script "Hover(3,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(3,3,0)"]
 
 [Row3]
 Meter=String
@@ -49,6 +70,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(3)"]
 MouseOverAction=[!CommandMeasure Script "Hover(3,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(3,2,0)"]
 
+[Check4]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(4)"]
+MouseOverAction=[!CommandMeasure Script "Hover(4,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(4,3,0)"]
+
 [Row4]
 Meter=String
 MeterStyle=RowStyle
@@ -64,6 +92,13 @@ MeterStyle=DelStyle
 LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(4)"]
 MouseOverAction=[!CommandMeasure Script "Hover(4,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(4,2,0)"]
+
+[Check5]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(5)"]
+MouseOverAction=[!CommandMeasure Script "Hover(5,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(5,3,0)"]
 
 [Row5]
 Meter=String
@@ -81,6 +116,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(5)"]
 MouseOverAction=[!CommandMeasure Script "Hover(5,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(5,2,0)"]
 
+[Check6]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(6)"]
+MouseOverAction=[!CommandMeasure Script "Hover(6,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(6,3,0)"]
+
 [Row6]
 Meter=String
 MeterStyle=RowStyle
@@ -96,6 +138,13 @@ MeterStyle=DelStyle
 LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(6)"]
 MouseOverAction=[!CommandMeasure Script "Hover(6,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(6,2,0)"]
+
+[Check7]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(7)"]
+MouseOverAction=[!CommandMeasure Script "Hover(7,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(7,3,0)"]
 
 [Row7]
 Meter=String
@@ -113,6 +162,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(7)"]
 MouseOverAction=[!CommandMeasure Script "Hover(7,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(7,2,0)"]
 
+[Check8]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(8)"]
+MouseOverAction=[!CommandMeasure Script "Hover(8,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(8,3,0)"]
+
 [Row8]
 Meter=String
 MeterStyle=RowStyle
@@ -128,6 +184,13 @@ MeterStyle=DelStyle
 LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(8)"]
 MouseOverAction=[!CommandMeasure Script "Hover(8,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(8,2,0)"]
+
+[Check9]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(9)"]
+MouseOverAction=[!CommandMeasure Script "Hover(9,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(9,3,0)"]
 
 [Row9]
 Meter=String
@@ -145,6 +208,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(9)"]
 MouseOverAction=[!CommandMeasure Script "Hover(9,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(9,2,0)"]
 
+[Check10]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(10)"]
+MouseOverAction=[!CommandMeasure Script "Hover(10,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(10,3,0)"]
+
 [Row10]
 Meter=String
 MeterStyle=RowStyle
@@ -160,6 +230,13 @@ MeterStyle=DelStyle
 LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(10)"]
 MouseOverAction=[!CommandMeasure Script "Hover(10,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(10,2,0)"]
+
+[Check11]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(11)"]
+MouseOverAction=[!CommandMeasure Script "Hover(11,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(11,3,0)"]
 
 [Row11]
 Meter=String
@@ -177,6 +254,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(11)"]
 MouseOverAction=[!CommandMeasure Script "Hover(11,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(11,2,0)"]
 
+[Check12]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(12)"]
+MouseOverAction=[!CommandMeasure Script "Hover(12,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(12,3,0)"]
+
 [Row12]
 Meter=String
 MeterStyle=RowStyle
@@ -192,6 +276,13 @@ MeterStyle=DelStyle
 LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(12)"]
 MouseOverAction=[!CommandMeasure Script "Hover(12,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(12,2,0)"]
+
+[Check13]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(13)"]
+MouseOverAction=[!CommandMeasure Script "Hover(13,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(13,3,0)"]
 
 [Row13]
 Meter=String
@@ -209,6 +300,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(13)"]
 MouseOverAction=[!CommandMeasure Script "Hover(13,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(13,2,0)"]
 
+[Check14]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(14)"]
+MouseOverAction=[!CommandMeasure Script "Hover(14,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(14,3,0)"]
+
 [Row14]
 Meter=String
 MeterStyle=RowStyle
@@ -224,6 +322,13 @@ MeterStyle=DelStyle
 LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(14)"]
 MouseOverAction=[!CommandMeasure Script "Hover(14,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(14,2,0)"]
+
+[Check15]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(15)"]
+MouseOverAction=[!CommandMeasure Script "Hover(15,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(15,3,0)"]
 
 [Row15]
 Meter=String
@@ -241,6 +346,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(15)"]
 MouseOverAction=[!CommandMeasure Script "Hover(15,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(15,2,0)"]
 
+[Check16]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(16)"]
+MouseOverAction=[!CommandMeasure Script "Hover(16,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(16,3,0)"]
+
 [Row16]
 Meter=String
 MeterStyle=RowStyle
@@ -256,6 +368,13 @@ MeterStyle=DelStyle
 LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(16)"]
 MouseOverAction=[!CommandMeasure Script "Hover(16,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(16,2,0)"]
+
+[Check17]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(17)"]
+MouseOverAction=[!CommandMeasure Script "Hover(17,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(17,3,0)"]
 
 [Row17]
 Meter=String
@@ -273,6 +392,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(17)"]
 MouseOverAction=[!CommandMeasure Script "Hover(17,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(17,2,0)"]
 
+[Check18]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(18)"]
+MouseOverAction=[!CommandMeasure Script "Hover(18,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(18,3,0)"]
+
 [Row18]
 Meter=String
 MeterStyle=RowStyle
@@ -289,6 +415,13 @@ LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(18)"]
 MouseOverAction=[!CommandMeasure Script "Hover(18,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(18,2,0)"]
 
+[Check19]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(19)"]
+MouseOverAction=[!CommandMeasure Script "Hover(19,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(19,3,0)"]
+
 [Row19]
 Meter=String
 MeterStyle=RowStyle
@@ -304,6 +437,13 @@ MeterStyle=DelStyle
 LeftMouseUpAction=[!CommandMeasure Script "DeleteLine(19)"]
 MouseOverAction=[!CommandMeasure Script "Hover(19,2,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(19,2,0)"]
+
+[Check20]
+Meter=String
+MeterStyle=CheckStyle
+LeftMouseUpAction=[!CommandMeasure Script "ToggleLine(20)"]
+MouseOverAction=[!CommandMeasure Script "Hover(20,3,1)"]
+MouseLeaveAction=[!CommandMeasure Script "Hover(20,3,0)"]
 
 [Row20]
 Meter=String
