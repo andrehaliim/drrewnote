@@ -77,8 +77,8 @@ $tracked = @(& git -C $root -c core.quotepath=off ls-files -- '@Resources' 'Note
 if ($LASTEXITCODE -ne 0) { throw 'git ls-files failed.' }
 if ($tracked.Count -eq 0) { throw 'git tracks no files under @Resources or Notes.' }
 
-# Notes are personal. Only the .gitkeep placeholders may come from Data; they
-# make the installer create Data and Data\Deleted, which the script needs.
+# Notes are personal. Only the .gitkeep placeholder may come from Data; it makes
+# the installer create that folder, which the script needs.
 $personal = @($tracked | Where-Object {
 	$_ -like '@Resources/Data/*' -and (Split-Path -Leaf $_) -ne '.gitkeep'
 })

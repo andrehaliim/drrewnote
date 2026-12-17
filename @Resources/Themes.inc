@@ -6,6 +6,9 @@
 ; The colors are R,G,B. The first dark theme, Mono, is not here: it is the palette in
 ; Variables.inc. A note remembers its theme by name, so renaming one resets the notes
 ; that use it to Mono.
+;
+; Dark8 and Pastel8, the red ones, also color the Delete button of the dialog that asks
+; before a note is deleted.
 
 [Variables]
 

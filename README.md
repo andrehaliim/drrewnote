@@ -15,7 +15,7 @@ The Windows Sticky Notes app opens every note as its own window, so notes crowd 
 - A pin on each note to keep it above other windows.
 - 16 themes, 8 dark and 8 pastel, picked per note.
 - Notes are saved as plain text files, one per note.
-- Deleted notes are moved to a folder instead of being destroyed.
+- Deleting a note that is not empty asks first.
 
 ## Requirements
 
@@ -58,7 +58,7 @@ Install the newer `.rmskin` over the old one. Your notes stay where they are: th
 | Show the other buttons | Click the three dots in the header: the pin, the theme and the trash can slide in. Click × to hide them. |
 | Keep on top | Click the dots, then the pin. A filled pin means the note stays above other windows. |
 | Change the theme | Click the dots, then the palette. Hover an icon to see the note in that theme, click it to keep it. Click the palette again, or ×, to leave the theme as it was. |
-| Delete a note | Click the dots, then the trash can. |
+| Delete a note | Click the dots, then the trash can. A note with a title or lines asks first: click Delete to go ahead, or Cancel or anywhere outside the dialog to keep it. An empty note is deleted right away. A deleted note cannot be brought back. |
 | Move a note | Drag it by the header or an empty part. |
 
 Clicking outside the box saves, the same as Enter, and so does switching to another window. Press Esc to cancel an edit. A click on the same note while the box is open only saves; click again to use the button or line under it.
@@ -74,7 +74,8 @@ Everything lives in `@Resources\Data`:
 - `NoteNN.txt` is the note. The first line is `Title: <title>`, then one line per line of the note. A crossed out line starts with the date it was crossed out, such as `[x 2026-12-31] `.
 - `NoteNN.pin` is an empty file that exists while the note is pinned.
 - `NoteNN.theme` holds the name of the note's theme, such as `Blue (Pastel)`. A note without it uses Mono (Dark).
-- `Deleted\` holds the text of deleted notes, named with the date and time they were deleted. Nothing in the skin restores them; copy the text back by hand if you need it.
+
+Deleting a note deletes these files for good. No copy is kept, not even in the Recycle Bin. Earlier versions kept one in `Deleted\`; if you have that folder, the skin no longer uses it.
 
 These files are ignored by git, so your notes are never committed.
 
@@ -85,6 +86,7 @@ Edit `@Resources\Variables.inc`, then refresh the notes:
 - `NoteW`, `PadX`, `CheckW`, `RowPadY` and friends set the size.
 - `FontFace` and `FontSize` set the text.
 - The `Color...` values set the palette of the default theme, Mono (Dark).
+- `ConfirmW`, `ConfirmPad` and friends set the size of the dialog that asks before a note is deleted. Its Delete button takes the colors of the red themes.
 - `MenuMs` sets how long the header buttons take to slide, in milliseconds. `0` turns the slide off. It is also off when animations are turned off in Windows.
 
 The other 15 themes are in `@Resources\Themes.inc`, one per line.
@@ -98,7 +100,7 @@ If you change the font and the text jumps a little when you click a line to edit
 - Lines cannot be dragged to another note.
 - A word longer than the note is wide, such as a long URL, is cut off at the right edge.
 - The theme picker can be taller than the note. Near the bottom of the screen, move the note up to reach all of it.
-- Deleting a line or a note happens without confirmation.
+- Deleting a line happens without confirmation.
 
 ## Working on the skin
 
@@ -107,6 +109,7 @@ If you change the font and the text jumps a little when you click a line to edit
 - `@Resources\Scripts\SaveOnClick.ps1` is what saves on a click outside the box. InputText can only discard the text there, so the script runs while a box is open, watches for the click and presses Enter in the box. It exits about 10 seconds after the last box closes.
 - `@Resources\Rows.inc` holds the 20 rows. If you change `MaxRows`, add or remove rows there to match. If you change `MaxNotes`, add or remove `Notes\NoteNN` folders to match.
 - `@Resources\Picker.inc` holds the 16 icons of the theme picker. The script places and draws them.
+- `@Resources\Confirm.inc` holds the dialog that asks before a note is deleted. It is included last, so it is drawn over the rest of the note and gets the clicks first.
 
 ### Building the installer
 

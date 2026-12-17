@@ -19,6 +19,13 @@ InputOffsetY=0
 ; Same idea for the title box in the header: pixels to move it down.
 TitleOffsetY=1
 
+; The dialog that asks before a note is deleted: its width, the space inside it, the space
+; between its two buttons and their height.
+ConfirmW=224
+ConfirmPad=12
+ConfirmGap=8
+ConfirmButtonH=28
+
 ; Milliseconds the buttons behind "More" take to slide in or out. 0 turns it off.
 MenuMs=180
 

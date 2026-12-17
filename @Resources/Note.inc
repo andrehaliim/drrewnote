@@ -213,7 +213,7 @@ LeftMouseUpAction=[!CommandMeasure Script "TogglePicker()"]
 MouseOverAction=[!CommandMeasure Script "HoverButton('ButtonTheme',1)"]
 MouseLeaveAction=[!CommandMeasure Script "HoverButton('ButtonTheme',0)"]
 
-; Deletes the note. Its text is moved to Data\Deleted by the script.
+; Deletes the note for good, after asking if it is not empty.
 [ButtonDelete]
 Meter=String
 MeterStyle=ButtonStyle
@@ -271,3 +271,6 @@ Text=Add a line
 LeftMouseUpAction=[!CommandMeasure Script "Release(0)"]
 MouseOverAction=[!CommandMeasure Script "Hover(0,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(0,1,0)"]
+
+; Last, so it is drawn over everything else and gets the clicks first.
+@Include=#@#Confirm.inc
