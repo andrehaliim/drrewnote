@@ -26,6 +26,7 @@ ColorHeader=69,69,69
 ColorBody=43,43,43
 ColorHover=58,58,58
 ColorButtonHover=90,90,90
+ColorDrag=90,90,90
 ColorText=230,230,230
 ColorHint=138,138,138
 

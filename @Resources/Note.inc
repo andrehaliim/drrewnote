@@ -10,6 +10,9 @@ DefaultAlwaysOnTop=-2
 DefaultWindowX=80
 DefaultWindowY=80
 OnRefreshAction=[!CommandMeasure Script "Render()"]
+; End a drag of a line that is not released over a line or a button.
+LeftMouseUpAction=[!CommandMeasure Script "ReleaseElsewhere()"]
+MouseLeaveAction=[!CommandMeasure Script "Leave()"]
 
 [Metadata]
 Name=drrewnote
@@ -181,6 +184,6 @@ FontColor=#ColorHint#
 SolidColor=0,0,0,0
 AntiAlias=1
 Text=Add a line
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(0)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(0)"]
 MouseOverAction=[!CommandMeasure Script "Hover(0,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(0,1,0)"]

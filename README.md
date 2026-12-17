@@ -9,7 +9,7 @@ The Windows Sticky Notes app opens every note as its own window, so notes crowd 
 ## Features
 
 - Any number of notes up to 20, each one draggable, with its position remembered.
-- Text is written line by line. Click a line to edit it, hover it to delete it.
+- Text is written line by line. Click a line to edit it, hover it to delete it, hold and drag it to reorder.
 - A title per note, edited in place in the header.
 - A pin on each note to keep it above other windows.
 - Notes are saved as plain text files, one per note.
@@ -49,11 +49,12 @@ Install the newer `.rmskin` over the old one. Your notes stay where they are: th
 | Add a line | Click "Add a line", type, press Enter. The box reopens for the next line. Press Esc when done. |
 | Edit a line | Click it, change the text, press Enter. |
 | Delete a line | Hover the line and click the × on its right. |
+| Reorder lines | Hold the mouse button on a line until it lights up, then drag it up or down. Drag it out of the note to cancel. |
 | Set the title | Click "Title" in the header, type, press Enter. Clear it to remove the title. |
 | New note | Click + in the header. |
 | Keep on top | Click the pin. A filled pin means the note stays above other windows. |
 | Delete a note | Click × in the header. |
-| Move a note | Drag it anywhere. |
+| Move a note | Drag it by the header or an empty part. |
 
 Clicking outside the box saves, the same as Enter, and so does switching to another window. Press Esc to cancel an edit. A click on the same note while the box is open only saves; click again to use the button or line under it.
 
@@ -85,7 +86,7 @@ If you change the font and the text jumps a little when you click a line to edit
 
 - 20 notes, and 20 lines per note.
 - No rich text and no images.
-- Lines cannot be reordered.
+- Lines cannot be dragged to another note.
 - A word longer than the note is wide, such as a long URL, is cut off at the right edge.
 - Deleting a line or a note happens on one click, with no confirmation.
 

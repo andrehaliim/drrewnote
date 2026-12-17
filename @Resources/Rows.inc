@@ -5,7 +5,8 @@
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(1)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(1)"][!Delay 250][!CommandMeasure Script "Hold(1)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(1)"]
 MouseOverAction=[!CommandMeasure Script "Hover(1,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(1,1,0)"]
 
@@ -20,7 +21,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(1,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(2)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(2)"][!Delay 250][!CommandMeasure Script "Hold(2)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(2)"]
 MouseOverAction=[!CommandMeasure Script "Hover(2,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(2,1,0)"]
 
@@ -35,7 +37,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(2,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(3)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(3)"][!Delay 250][!CommandMeasure Script "Hold(3)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(3)"]
 MouseOverAction=[!CommandMeasure Script "Hover(3,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(3,1,0)"]
 
@@ -50,7 +53,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(3,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(4)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(4)"][!Delay 250][!CommandMeasure Script "Hold(4)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(4)"]
 MouseOverAction=[!CommandMeasure Script "Hover(4,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(4,1,0)"]
 
@@ -65,7 +69,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(4,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(5)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(5)"][!Delay 250][!CommandMeasure Script "Hold(5)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(5)"]
 MouseOverAction=[!CommandMeasure Script "Hover(5,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(5,1,0)"]
 
@@ -80,7 +85,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(5,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(6)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(6)"][!Delay 250][!CommandMeasure Script "Hold(6)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(6)"]
 MouseOverAction=[!CommandMeasure Script "Hover(6,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(6,1,0)"]
 
@@ -95,7 +101,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(6,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(7)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(7)"][!Delay 250][!CommandMeasure Script "Hold(7)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(7)"]
 MouseOverAction=[!CommandMeasure Script "Hover(7,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(7,1,0)"]
 
@@ -110,7 +117,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(7,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(8)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(8)"][!Delay 250][!CommandMeasure Script "Hold(8)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(8)"]
 MouseOverAction=[!CommandMeasure Script "Hover(8,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(8,1,0)"]
 
@@ -125,7 +133,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(8,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(9)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(9)"][!Delay 250][!CommandMeasure Script "Hold(9)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(9)"]
 MouseOverAction=[!CommandMeasure Script "Hover(9,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(9,1,0)"]
 
@@ -140,7 +149,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(9,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(10)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(10)"][!Delay 250][!CommandMeasure Script "Hold(10)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(10)"]
 MouseOverAction=[!CommandMeasure Script "Hover(10,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(10,1,0)"]
 
@@ -155,7 +165,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(10,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(11)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(11)"][!Delay 250][!CommandMeasure Script "Hold(11)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(11)"]
 MouseOverAction=[!CommandMeasure Script "Hover(11,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(11,1,0)"]
 
@@ -170,7 +181,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(11,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(12)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(12)"][!Delay 250][!CommandMeasure Script "Hold(12)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(12)"]
 MouseOverAction=[!CommandMeasure Script "Hover(12,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(12,1,0)"]
 
@@ -185,7 +197,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(12,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(13)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(13)"][!Delay 250][!CommandMeasure Script "Hold(13)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(13)"]
 MouseOverAction=[!CommandMeasure Script "Hover(13,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(13,1,0)"]
 
@@ -200,7 +213,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(13,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(14)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(14)"][!Delay 250][!CommandMeasure Script "Hold(14)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(14)"]
 MouseOverAction=[!CommandMeasure Script "Hover(14,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(14,1,0)"]
 
@@ -215,7 +229,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(14,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(15)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(15)"][!Delay 250][!CommandMeasure Script "Hold(15)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(15)"]
 MouseOverAction=[!CommandMeasure Script "Hover(15,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(15,1,0)"]
 
@@ -230,7 +245,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(15,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(16)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(16)"][!Delay 250][!CommandMeasure Script "Hold(16)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(16)"]
 MouseOverAction=[!CommandMeasure Script "Hover(16,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(16,1,0)"]
 
@@ -245,7 +261,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(16,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(17)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(17)"][!Delay 250][!CommandMeasure Script "Hold(17)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(17)"]
 MouseOverAction=[!CommandMeasure Script "Hover(17,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(17,1,0)"]
 
@@ -260,7 +277,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(17,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(18)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(18)"][!Delay 250][!CommandMeasure Script "Hold(18)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(18)"]
 MouseOverAction=[!CommandMeasure Script "Hover(18,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(18,1,0)"]
 
@@ -275,7 +293,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(18,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(19)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(19)"][!Delay 250][!CommandMeasure Script "Hold(19)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(19)"]
 MouseOverAction=[!CommandMeasure Script "Hover(19,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(19,1,0)"]
 
@@ -290,7 +309,8 @@ MouseLeaveAction=[!CommandMeasure Script "Hover(19,2,0)"]
 Meter=String
 MeterStyle=RowStyle
 Group=Rows
-LeftMouseUpAction=[!CommandMeasure Script "StartEdit(20)"]
+LeftMouseDownAction=[!CommandMeasure Script "Press(20)"][!Delay 250][!CommandMeasure Script "Hold(20)"]
+LeftMouseUpAction=[!CommandMeasure Script "Release(20)"]
 MouseOverAction=[!CommandMeasure Script "Hover(20,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(20,1,0)"]
 
