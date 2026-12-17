@@ -18,7 +18,7 @@ MouseLeaveAction=[!CommandMeasure Script "Leave()"]
 [Metadata]
 Name=drrewnote
 Information=Sticky notes with a theme per note. Text is written line by line and saved in @Resources\Data.
-Version=1.0
+Version=1.1
 
 [Variables]
 @Include=#@#Variables.inc
