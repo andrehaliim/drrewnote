@@ -12,6 +12,7 @@ DefaultWindowY=80
 OnRefreshAction=[!CommandMeasure Script "Render()"]
 ; End a drag of a line that is not released over a line or a button.
 LeftMouseUpAction=[!CommandMeasure Script "ReleaseElsewhere()"]
+MouseOverAction=[!CommandMeasure Script "Enter()"]
 MouseLeaveAction=[!CommandMeasure Script "Leave()"]
 
 [Metadata]
@@ -63,6 +64,17 @@ Program=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe
 Parameter=-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "#@#Scripts\SaveOnClick.ps1" -SkinFile "#CURRENTPATH##CURRENTFILE#" -Config "#CURRENTCONFIG#" -Rainmeter "#PROGRAMPATH#Rainmeter.exe"
 State=Hide
 FinishAction=[!CommandMeasure Script "WatcherDone()"]
+UpdateDivider=-1
+
+; Follows the mouse while the corner of the note is dragged. Started by the script when the
+; mouse is over the corner.
+[Resizer]
+Measure=Plugin
+Plugin=RunCommand
+Program=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe
+Parameter=-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "#@#Scripts\ResizeNote.ps1" -SkinFile "#CURRENTPATH##CURRENTFILE#" -Config "#CURRENTCONFIG#"
+State=Hide
+FinishAction=[!CommandMeasure Script "ResizerDone()"]
 UpdateDivider=-1
 
 ; Whether animations are on in Windows (Settings, Ease of Access). Read by the script
@@ -118,6 +130,7 @@ Text=[\xE739]
 ToolTipText=Cross out
 
 [DelStyle]
+Group=Deletes
 X=(#NoteW#-#DelW#/2)
 Y=#HeaderH#
 W=#DelW#
@@ -272,6 +285,20 @@ Text=Add a line
 LeftMouseUpAction=[!CommandMeasure Script "Release(0)"]
 MouseOverAction=[!CommandMeasure Script "Hover(0,1,1)"]
 MouseLeaveAction=[!CommandMeasure Script "Hover(0,1,0)"]
+
+; The corner that resizes the note. It shows while the mouse is over the note. The script
+; places and draws it.
+[Grip]
+Meter=Shape
+X=(#NoteW#-16)
+Y=0
+Shape=Rectangle 0,0,16,16 | Fill Color 0,0,0,1 | StrokeWidth 0
+Hidden=1
+MouseActionCursorName=SIZE_NWSE
+LeftMouseDownAction=[!CommandMeasure Script "StartResize($MouseX$,$MouseY$)"]
+LeftMouseDoubleClickAction=[!CommandMeasure Script "ResetSize()"]
+MouseOverAction=[!CommandMeasure Script "HoverGrip(1)"]
+MouseLeaveAction=[!CommandMeasure Script "HoverGrip(0)"]
 
 ; Last, so it is drawn over everything else and gets the clicks first.
 @Include=#@#Confirm.inc

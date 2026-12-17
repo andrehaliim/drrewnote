@@ -3,7 +3,11 @@
 [Variables]
 
 ; Size (pixels)
+; The width of a note until its corner is dragged.
 NoteW=280
+; The most a note can be dragged to.
+NoteMaxW=600
+NoteMaxH=1000
 HeaderH=30
 PadX=12
 RowPadY=5
